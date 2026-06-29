@@ -6,3 +6,4 @@ npm-debug.log
 ! .vscode/extentions.json
 .idea
 .DS_Store
+dist
