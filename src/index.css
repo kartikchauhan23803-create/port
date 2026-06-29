@@ -1,0 +1,178 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap');
+
+/* ─── Reset ─────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: #050A14;
+  color: #E8F4FF;
+  font-family: 'Inter', sans-serif;
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+}
+
+/* ─── Keyframes ─────────────────────────────── */
+@keyframes blink {
+  0%, 100% { opacity: 1 }
+  50%       { opacity: 0 }
+}
+
+@keyframes scrollBob {
+  0%, 100% { transform: translateX(-50%) translateY(0)   }
+  50%       { transform: translateX(-50%) translateY(9px) }
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1);    opacity: 1  }
+  50%       { transform: scale(1.38); opacity: .6 }
+}
+
+@keyframes marquee {
+  0%   { transform: translateX(0)    }
+  100% { transform: translateX(-50%) }
+}
+
+@keyframes heroUp {
+  from { opacity: 0; transform: translateY(26px) }
+  to   { opacity: 1; transform: translateY(0)    }
+}
+
+@keyframes fadeSlideUp {
+  from { opacity: 0; transform: translateY(32px) }
+  to   { opacity: 1; transform: translateY(0)    }
+}
+
+/* Cyan glow pulse for accent borders */
+@keyframes borderGlow {
+  0%, 100% { box-shadow: 0 0 12px rgba(0,212,255,.15) }
+  50%       { box-shadow: 0 0 28px rgba(0,212,255,.45), 0 0 56px rgba(0,212,255,.12) }
+}
+
+/* Terminal scan-line sweep */
+@keyframes scanLine {
+  0%   { top: -4px }
+  100% { top: 100% }
+}
+
+@keyframes spinSlow {
+  from { transform: rotate(0deg)   }
+  to   { transform: rotate(360deg) }
+}
+
+/* Electric shimmer — cyan to green */
+@keyframes shimmer {
+  0%   { background-position: -200% center }
+  100% { background-position:  200% center }
+}
+
+@keyframes floatNum {
+  0%, 100% { transform: translateY(0px)  }
+  50%       { transform: translateY(-5px) }
+}
+
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.88) }
+  to   { opacity: 1; transform: scale(1)    }
+}
+
+/* Soft flicker for terminal look */
+@keyframes flicker {
+  0%, 97%, 100% { opacity: 1 }
+  98%           { opacity: 0.88 }
+  99%           { opacity: 0.96 }
+}
+
+/* ─── Hero animation classes ────────────────── */
+.ha {
+  opacity: 0;
+  animation: heroUp .8s ease both;
+}
+.ha1 { animation-delay: .15s }
+.ha2 { animation-delay: .30s }
+.ha3 { animation-delay: .50s }
+.ha4 { animation-delay: .70s }
+.ha5 { animation-delay: .90s }
+.ha6 { animation-delay: 1.10s }
+
+/* ─── Input styles ──────────────────────────── */
+.ci:focus {
+  border-color: rgba(0,212,255,.5) !important;
+  box-shadow: 0 0 0 3px rgba(0,212,255,.08) !important;
+  outline: none;
+}
+.ci::placeholder {
+  color: rgba(107,139,164,.45);
+}
+
+/* ─── Cursor blink ──────────────────────────── */
+.cursor {
+  color: #00D4FF;
+  animation: blink 1s step-end infinite;
+}
+
+/* ─── Shimmer text — cyan/green ─────────────── */
+.shimmer-text {
+  background: linear-gradient(
+    90deg,
+    #00D4FF 0%, #00FF88 30%, #1A6FFF 60%, #00D4FF 100%
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: shimmer 4s linear infinite;
+}
+
+/* ─── Skill bar ─────────────────────────────── */
+.skill-fill {
+  transition: width 1.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ─── Card hover glow ───────────────────────── */
+.glow-card:hover {
+  animation: borderGlow .8s ease infinite;
+}
+
+/* ─── Responsive grid overrides ─────────────── */
+@media (max-width: 768px) {
+  .about-grid,
+  .edu-grid,
+  .skills-outer,
+  .css-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  .proj-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  nav > div:last-child {
+    display: none;
+  }
+
+  .cert-grid {
+    grid-template-columns: 1fr 1fr !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .cert-grid {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+/* ─── Scrollbar ─────────────────────────────── */
+::-webkit-scrollbar        { width: 5px }
+::-webkit-scrollbar-track  { background: #050A14 }
+::-webkit-scrollbar-thumb  { background: rgba(0,212,255,.28); border-radius: 3px }
+::-webkit-scrollbar-thumb:hover { background: rgba(0,212,255,.55) }
+
+/* ─── Selection ─────────────────────────────── */
+::selection {
+  background: rgba(0,212,255,.22);
+  color: #E8F4FF;
+}
